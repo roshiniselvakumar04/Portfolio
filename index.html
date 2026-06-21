@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Roshini S | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink:      #0f0e17;
+    --paper:    #faf8f4;
+    --mist:     #e8e3da;
+    --blush:    #e07a5f;
+    --violet:   #3d2c8d;
+    --violet-lt:#ede9fb;
+    --caption:  #6b6662;
+    --white:    #ffffff;
+    --radius:   14px;
+    --mono:     'JetBrains Mono', monospace;
+    --display:  'DM Serif Display', serif;
+    --body:     'DM Sans', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--body); background: var(--paper); color: var(--ink); font-size: 16px; line-height: 1.7; overflow-x: hidden; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1rem 3rem; background: rgba(250,248,244,0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--mist); }
+  .nav-logo { font-family: var(--display); font-size: 1.35rem; color: var(--violet); text-decoration: none; letter-spacing: -0.02em; }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 0.88rem; font-weight: 500; color: var(--caption); letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--violet); }
+
+  /* HERO */
+  #hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 7rem 5rem 4rem; gap: 4rem; position: relative; overflow: hidden; }
+  #hero::before { content: ''; position: absolute; width: 600px; height: 600px; background: radial-gradient(circle, var(--violet-lt) 0%, transparent 70%); right: -100px; top: 50%; transform: translateY(-50%); border-radius: 50%; pointer-events: none; }
+  .hero-text { position: relative; z-index: 1; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--mono); font-size: 0.78rem; color: var(--violet); background: var(--violet-lt); padding: 0.3rem 0.85rem; border-radius: 100px; margin-bottom: 1.6rem; letter-spacing: 0.04em; }
+  .hero-tag::before { content: '●'; font-size: 0.55rem; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity:1 } 50% { opacity:0.3 } }
+  h1 { font-family: var(--display); font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1.08; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 0.4rem; }
+  h1 em { font-style: italic; color: var(--violet); }
+  .hero-role { font-family: var(--mono); font-size: 0.9rem; color: var(--blush); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1.4rem; }
+  .hero-bio { font-size: 1.05rem; color: var(--caption); max-width: 44ch; margin-bottom: 2.2rem; line-height: 1.8; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .btn-primary { background: var(--violet); color: var(--white); padding: 0.75rem 1.8rem; border-radius: 100px; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: background 0.2s, transform 0.15s; }
+  .btn-primary:hover { background: #2d1f6e; transform: translateY(-2px); }
+  .btn-outline { border: 1.5px solid var(--ink); color: var(--ink); padding: 0.75rem 1.8rem; border-radius: 100px; text-decoration: none; font-weight: 500; font-size: 0.9rem; transition: border-color 0.2s, color 0.2s, transform 0.15s; }
+  .btn-outline:hover { border-color: var(--violet); color: var(--violet); transform: translateY(-2px); }
+  .social-strip { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .social-btn { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; font-weight: 500; color: var(--caption); text-decoration: none; border: 1px solid var(--mist); padding: 0.45rem 0.9rem; border-radius: 100px; transition: border-color 0.2s, color 0.2s; }
+  .social-btn:hover { border-color: var(--violet); color: var(--violet); }
+
+  /* HERO VISUAL */
+  .hero-visual { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; position: relative; z-index: 1; }
+  .avatar-card { width: 260px; height: 260px; border-radius: 50%; background: linear-gradient(135deg, var(--violet) 0%, var(--blush) 100%); display: flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 5rem; color: var(--white); box-shadow: 0 24px 60px rgba(61,44,141,0.22); position: relative; }
+  .avatar-card::after { content: ''; position: absolute; inset: -14px; border-radius: 50%; border: 2px dashed rgba(61,44,141,0.2); animation: spin 18s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .stat-row { display: flex; gap: 2rem; background: var(--white); border-radius: var(--radius); padding: 1rem 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+  .stat { text-align: center; }
+  .stat-val { font-family: var(--display); font-size: 1.7rem; color: var(--violet); line-height: 1; }
+  .stat-label { font-size: 0.72rem; color: var(--caption); letter-spacing: 0.05em; text-transform: uppercase; }
+
+  /* SECTIONS */
+  section { padding: 6rem 5rem; }
+  .section-eyebrow { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blush); margin-bottom: 0.6rem; }
+  h2 { font-family: var(--display); font-size: clamp(1.9rem, 4vw, 3rem); letter-spacing: -0.02em; margin-bottom: 3rem; color: var(--ink); }
+  .divider { width: 3rem; height: 3px; background: linear-gradient(90deg, var(--violet), var(--blush)); border-radius: 2px; margin-bottom: 2.5rem; }
+
+  /* ABOUT */
+  #about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .about-text p { color: var(--caption); font-size: 1.05rem; line-height: 1.85; margin-bottom: 1.2rem; }
+  .edu-card { background: var(--paper); border-radius: var(--radius); padding: 2rem; border: 1px solid var(--mist); position: relative; overflow: hidden; }
+  .edu-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--violet), var(--blush)); }
+  .edu-badge { font-family: var(--mono); font-size: 0.72rem; background: var(--violet-lt); color: var(--violet); padding: 0.25rem 0.7rem; border-radius: 100px; letter-spacing: 0.05em; display: inline-block; margin-bottom: 1rem; }
+  .edu-card h3 { font-family: var(--display); font-size: 1.1rem; margin-bottom: 0.35rem; color: var(--ink); }
+  .edu-card p { color: var(--caption); font-size: 0.9rem; }
+  .cgpa { display: inline-flex; align-items: baseline; gap: 0.3rem; margin-top: 1rem; }
+  .cgpa-num { font-family: var(--display); font-size: 2.4rem; color: var(--violet); }
+  .cgpa-label { font-size: 0.78rem; color: var(--caption); text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* SKILLS */
+  #skills { background: var(--paper); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+  .skill-group { background: var(--white); border-radius: var(--radius); padding: 1.8rem; border: 1px solid var(--mist); transition: box-shadow 0.2s, transform 0.2s; }
+  .skill-group:hover { box-shadow: 0 8px 30px rgba(61,44,141,0.1); transform: translateY(-3px); }
+  .skill-group-title { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--violet); margin-bottom: 1rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag { background: var(--violet-lt); color: var(--violet); font-size: 0.8rem; font-weight: 500; padding: 0.3rem 0.75rem; border-radius: 100px; }
+  .tag.blush { background: #fbeee9; color: var(--blush); }
+  .tag.neutral { background: var(--mist); color: var(--ink); }
+
+  /* PROJECTS */
+  #projects { background: var(--white); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+  .project-card { background: var(--paper); border-radius: var(--radius); padding: 2.2rem; border: 1px solid var(--mist); position: relative; overflow: hidden; transition: box-shadow 0.25s, transform 0.2s; display: flex; flex-direction: column; gap: 1rem; }
+  .project-card:hover { box-shadow: 0 16px 48px rgba(61,44,141,0.13); transform: translateY(-4px); }
+  .project-num { font-family: var(--mono); font-size: 0.72rem; color: var(--caption); letter-spacing: 0.08em; }
+  .project-card h3 { font-family: var(--display); font-size: 1.2rem; color: var(--ink); line-height: 1.3; }
+  .project-card p { font-size: 0.9rem; color: var(--caption); line-height: 1.7; flex: 1; }
+  .project-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tech-tag { font-family: var(--mono); font-size: 0.7rem; background: var(--mist); padding: 0.2rem 0.55rem; border-radius: 4px; color: var(--ink); }
+  .project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--violet), var(--blush)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; }
+  .project-card:hover::before { transform: scaleX(1); }
+
+  /* CONTACT */
+  #contact { background: var(--ink); color: var(--white); }
+  #contact .section-eyebrow { color: var(--blush); }
+  #contact h2 { color: var(--white); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-intro { font-size: 1.05rem; color: rgba(255,255,255,0.65); line-height: 1.85; margin-bottom: 2rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link { display: flex; align-items: center; gap: 1rem; text-decoration: none; color: rgba(255,255,255,0.8); font-size: 0.95rem; padding: 1rem 1.2rem; border-radius: var(--radius); border: 1px solid rgba(255,255,255,0.1); transition: border-color 0.2s, color 0.2s, background 0.2s; }
+  .contact-link:hover { color: var(--white); border-color: var(--violet); background: rgba(61,44,141,0.2); }
+  .contact-icon { width: 38px; height: 38px; background: rgba(255,255,255,0.08); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  .contact-right { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius); padding: 2.5rem; }
+  .contact-right h3 { font-family: var(--display); font-size: 1.4rem; margin-bottom: 1.5rem; color: var(--white); }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label { display: block; font-size: 0.78rem; font-family: var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 0.45rem; }
+  .form-group input, .form-group textarea { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 0.75rem 1rem; color: var(--white); font-family: var(--body); font-size: 0.95rem; outline: none; transition: border-color 0.2s; }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--violet); }
+  .form-group textarea { height: 110px; resize: vertical; }
+  .btn-send { width: 100%; background: linear-gradient(135deg, var(--violet), var(--blush)); color: var(--white); border: none; padding: 0.85rem; border-radius: 100px; font-size: 0.95rem; font-weight: 600; cursor: pointer; font-family: var(--body); transition: opacity 0.2s, transform 0.15s; }
+  .btn-send:hover { opacity: 0.9; transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer { background: #0a0914; padding: 1.8rem 5rem; display: flex; align-items: center; justify-content: space-between; color: rgba(255,255,255,0.35); font-size: 0.8rem; }
+  footer a { color: rgba(255,255,255,0.35); text-decoration: none; }
+  footer a:hover { color: rgba(255,255,255,0.7); }
+
+  /* ── TYPING HERO TAG ── */
+  .typed-cursor { display: inline-block; width: 2px; height: 1em; background: var(--violet); margin-left: 2px; animation: blink .7s infinite; vertical-align: middle; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* ── SKILL BARS ── */
+  .skill-bar-group { display: flex; flex-direction: column; gap: 1rem; }
+  .skill-bar-item { display: flex; flex-direction: column; gap: .3rem; }
+  .skill-bar-label { display: flex; justify-content: space-between; font-size: .8rem; }
+  .skill-bar-label span:first-child { font-weight: 500; color: var(--ink); }
+  .skill-bar-label span:last-child { font-family: var(--mono); font-size: .72rem; color: var(--caption); }
+  .skill-bar-track { height: 6px; background: var(--mist); border-radius: 100px; overflow: hidden; }
+  .skill-bar-fill { height: 100%; border-radius: 100px; background: linear-gradient(90deg, var(--violet), var(--blush)); width: 0; transition: width 1.2s cubic-bezier(.4,0,.2,1); }
+
+  /* ── DARK MODE TOGGLE ── */
+  .theme-toggle { position: fixed; bottom: 1.8rem; right: 1.8rem; z-index: 200; width: 44px; height: 44px; border-radius: 50%; background: var(--white); border: 1.5px solid var(--mist); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1.1rem; box-shadow: 0 4px 16px rgba(0,0,0,.1); transition: transform .2s; }
+  .theme-toggle:hover { transform: scale(1.1); }
+  body.dark { --paper:#0f0e17; --white:#1a1827; --mist:#2a2740; --caption:#9b97b2; --ink:#f0eef8; --violet-lt:#1e1a35; }
+  body.dark nav { background: rgba(15,14,23,.88); }
+  body.dark .theme-toggle { background: #1a1827; border-color: #2a2740; }
+
+  /* ── TIMELINE ── */
+  #timeline { background: var(--white); }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before { content:''; position:absolute; left:0; top:0; bottom:0; width:2px; background:linear-gradient(180deg, var(--violet), var(--blush)); border-radius:2px; }
+  .tl-item { position: relative; padding-bottom: 2.5rem; padding-left: 1.5rem; }
+  .tl-item::before { content:''; position:absolute; left:-2rem; top:.35rem; width:12px; height:12px; border-radius:50%; background:var(--violet); border:2px solid var(--paper); box-shadow:0 0 0 2px var(--violet); }
+  .tl-date { font-family: var(--mono); font-size: .7rem; color: var(--blush); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .3rem; }
+  .tl-item h3 { font-family: var(--display); font-size: 1.05rem; color: var(--ink); margin-bottom: .3rem; }
+  .tl-item p { font-size: .88rem; color: var(--caption); line-height: 1.7; }
+
+  /* ── AI CHAT ── */
+  #ai-chat { background: var(--paper); }
+  .chat-wrap { max-width: 680px; margin: 0 auto; }
+  .chat-box { background: var(--white); border-radius: var(--radius); border: 1px solid var(--mist); overflow: hidden; }
+  .chat-header { background: linear-gradient(135deg, var(--violet), #6a4fd4); padding: 1rem 1.5rem; display: flex; align-items: center; gap: .75rem; }
+  .chat-header-dot { width: 10px; height: 10px; border-radius: 50%; background: #7eff8a; animation: pulse 2s infinite; }
+  .chat-header span { font-family: var(--mono); font-size: .8rem; color: #fff; letter-spacing: .06em; }
+  .chat-messages { padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; min-height: 200px; max-height: 320px; overflow-y: auto; }
+  .msg { max-width: 85%; padding: .75rem 1rem; border-radius: 12px; font-size: .88rem; line-height: 1.65; }
+  .msg.bot { background: var(--violet-lt); color: var(--ink); border-bottom-left-radius: 4px; }
+  .msg.user { background: var(--violet); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .msg.typing { opacity: .6; font-style: italic; }
+  .chat-input-row { display: flex; gap: .5rem; padding: 1rem 1.5rem; border-top: 1px solid var(--mist); }
+  .chat-input-row input { flex: 1; background: var(--paper); border: 1.5px solid var(--mist); border-radius: 100px; padding: .6rem 1.1rem; font-family: var(--body); font-size: .9rem; color: var(--ink); outline: none; transition: border-color .2s; }
+  .chat-input-row input:focus { border-color: var(--violet); }
+  .chat-send { background: var(--violet); color: #fff; border: none; border-radius: 100px; padding: .6rem 1.2rem; font-family: var(--body); font-weight: 600; font-size: .85rem; cursor: pointer; transition: opacity .2s; }
+  .chat-send:hover { opacity: .85; }
+  .chat-caption { text-align: center; font-size: .78rem; color: var(--caption); margin-top: 1rem; font-family: var(--mono); }
+
+  /* ── CERTIFICATIONS ── */
+  #certs { background: var(--paper); }
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
+  .cert-card { background: var(--white); border-radius: var(--radius); padding: 1.5rem; border: 1px solid var(--mist); display: flex; flex-direction: column; gap: .5rem; transition: transform .2s, box-shadow .2s; }
+  .cert-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(61,44,141,.1); }
+  .cert-icon { font-size: 1.5rem; }
+  .cert-card h3 { font-family: var(--display); font-size: .95rem; color: var(--ink); line-height: 1.3; }
+  .cert-card p { font-size: .78rem; color: var(--caption); }
+  .cert-badge { display: inline-block; font-family: var(--mono); font-size: .65rem; background: var(--violet-lt); color: var(--violet); padding: .2rem .6rem; border-radius: 100px; letter-spacing: .04em; margin-top: .3rem; }
+
+  /* ── SCROLL PROGRESS ── */
+  #scroll-bar { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--violet), var(--blush)); width: 0%; z-index: 999; transition: width .1s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    #hero { grid-template-columns: 1fr; padding: 7rem 2rem 4rem; text-align: center; }
+    #hero::before { display: none; }
+    .hero-bio { max-width: 100%; }
+    .hero-cta { justify-content: center; }
+    .hero-visual { margin-top: 2rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    section { padding: 4rem 2rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#hero">R.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#timeline">Journey</a></li>
+    <li><a href="#certs">Certs</a></li>
+    <li><a href="#ai-chat">Chat</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- SCROLL PROGRESS BAR -->
+<div id="scroll-bar"></div>
+
+<!-- DARK MODE TOGGLE -->
+<button class="theme-toggle" id="themeBtn" title="Toggle dark mode">🌙</button>
+
+<section id="hero">
+  <div class="hero-text">
+    <span class="hero-tag"><span id="typed-text">Available for opportunities</span><span class="typed-cursor"></span></span>
+    <p class="hero-role">Student Developer · Cyber Security</p>
+    <h1>Roshini <em>S</em></h1>
+    <p class="hero-bio">Cyber Security student passionate about network security, ethical hacking, cryptography, and emerging security technologies. Focused on threat analysis and building secure systems to protect data and digital assets. Based in Chennai.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View my work ↓</a>
+      <a href="#contact" class="btn-outline">Get in touch</a>
+    </div>
+    <div class="social-strip">
+      <a href="https://github.com/roshiniselvakumar04" target="_blank" class="social-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48.99.11-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.005 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/roshini-s-389a37386/" target="_blank" class="social-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.35-1.85 3.59 0 4.25 2.36 4.25 5.43v6.31zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45C23.21 24 24 23.23 24 22.28V1.72C24 .77 23.21 0 22.22 0z"/></svg>
+        LinkedIn
+      </a>
+      <a href="mailto:rajirosh12@gmail.com" class="social-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+        Email
+      </a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="avatar-card">RS</div>
+    <div class="stat-row">
+      <div class="stat"><div class="stat-val">8.7</div><div class="stat-label">CGPA</div></div>
+      <div class="stat"><div class="stat-val">2+</div><div class="stat-label">Projects</div></div>
+      <div class="stat"><div class="stat-val">SEC</div><div class="stat-label">Focus</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-eyebrow">Who I am</div>
+  <h2>About Me</h2>
+  <div class="divider"></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm <strong>Roshini S</strong>, a B.E. student specialising in Cyber Security at Prince Dr. K. Vasudevan College of Engineering and Technology, Chennai.</p>
+      <p>My interests span network security, ethical hacking, cryptography, and emerging security technologies. I enjoy threat analysis and problem-solving, and I'm driven to build secure systems that protect data and digital assets.</p>
+      <p>I'm driven by curiosity and a love of learning — whether it's exploring a new security tool, prototyping a web app, or digging into how systems can be made more resilient. I'm actively seeking opportunities to grow and collaborate.</p>
+    </div>
+    <div class="edu-card">
+      <span class="edu-badge">Education</span>
+      <h3>B.E. – Cyber Security</h3>
+      <p>Prince Dr. K. Vasudevan College of Engineering and Technology</p>
+      <p style="margin-top:0.4rem;font-size:0.85rem;">Chennai, Tamil Nadu</p>
+      <div class="cgpa">
+        <span class="cgpa-num">8.7</span>
+        <span class="cgpa-label">CGPA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-eyebrow">What I work with</div>
+  <h2>Skills &amp; Tools</h2>
+  <div class="divider"></div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">Programming Languages</div>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Java</span>
+        <span class="tag">OOP</span>
+        <span class="tag">HTML</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Tools &amp; Software</div>
+      <div class="skill-tags">
+        <span class="tag blush">VS Code</span>
+        <span class="tag blush">Figma</span>
+        <span class="tag blush">GitHub</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Skill Areas</div>
+      <div class="skill-tags">
+        <span class="tag neutral">Web Development</span>
+        <span class="tag neutral">Machine Learning</span>
+        <span class="tag neutral">AI Tools</span>
+        <span class="tag neutral">Cloud</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Currently Exploring</div>
+      <div class="skill-tags">
+        <span class="tag">Network Security</span>
+        <span class="tag">Ethical Hacking</span>
+        <span class="tag">Cryptography</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKILL PROFICIENCY BARS -->
+  <div style="margin-top:3rem;">
+    <div class="section-eyebrow" style="margin-bottom:1.2rem;">Proficiency</div>
+    <div class="skill-bar-group">
+      <div class="skill-bar-item"><div class="skill-bar-label"><span>Python</span><span>85%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div></div>
+      <div class="skill-bar-item"><div class="skill-bar-label"><span>Network Security</span><span>75%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div></div>
+      <div class="skill-bar-item"><div class="skill-bar-label"><span>Java</span><span>72%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="72"></div></div></div>
+      <div class="skill-bar-item"><div class="skill-bar-label"><span>Cryptography</span><span>68%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="68"></div></div></div>
+      <div class="skill-bar-item"><div class="skill-bar-label"><span>Web Development</span><span>65%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="65"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-eyebrow">What I've built</div>
+  <h2>Projects</h2>
+  <div class="divider"></div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-num">01 / PROJECT</div>
+      <h3>Student Record Management System</h3>
+      <p>The system takes student information as input and displays the results in an organised format. Focuses on efficient data storage, retrieval, and display using core programming concepts.</p>
+      <div class="project-footer">
+        <div class="project-tech">
+          <span class="tech-tag">VS Code</span>
+          <span class="tech-tag">GitHub</span>
+          <span class="tech-tag">Figma</span>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">02 / PROJECT</div>
+      <h3>File-Driven Data Processing Application</h3>
+      <p>Demonstrates modular programming and file handling techniques — reading, writing, and processing structured data from files. Showcases clean code architecture and reusable module design.</p>
+      <div class="project-footer">
+        <div class="project-tech">
+          <span class="tech-tag">VS Code</span>
+          <span class="tech-tag">GitHub</span>
+          <span class="tech-tag">Figma</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── JOURNEY TIMELINE ── -->
+<section id="timeline">
+  <div class="section-eyebrow">My story</div>
+  <h2>Journey So Far</h2>
+  <div class="divider"></div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-date">2022 — Present</div>
+      <h3>B.E. Cyber Security — PDVCET, Chennai</h3>
+      <p>Maintaining a CGPA of 8.7. Focusing on network security, ethical hacking, and cryptography fundamentals alongside core programming.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">Project</div>
+      <h3>Built Student Record Management System</h3>
+      <p>An end-to-end project focused on clean data handling and organised, user-friendly output formatting.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">Project</div>
+      <h3>File-Driven Data Processing Application</h3>
+      <p>A project demonstrating modular programming and file handling techniques, with UI prototyping in Figma.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">Now</div>
+      <h3>Actively exploring security technologies</h3>
+      <p>Diving deeper into threat analysis, ethical hacking, and cryptography. Seeking internship opportunities in cyber security.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CERTIFICATIONS ── -->
+<section id="certs">
+  <div class="section-eyebrow">Credentials</div>
+  <h2>Certifications & Achievements</h2>
+  <div class="divider"></div>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-icon">🛡️</div>
+      <h3>Add your achievements here</h3>
+      <p>Certifications, internships, hackathons, or club roles go here</p>
+      <span class="cert-badge">Placeholder</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── AI CHAT FEATURE ── -->
+<section id="ai-chat">
+  <div class="section-eyebrow">Ask anything</div>
+  <h2>Chat with My AI Twin</h2>
+  <div class="divider"></div>
+  <p style="color:var(--caption);max-width:52ch;margin-bottom:2.5rem;font-size:1rem;">An AI assistant that knows my portfolio — ask it about my projects, skills, background, or what I'm looking for.</p>
+  <div class="chat-wrap">
+    <div class="chat-box">
+      <div class="chat-header">
+        <div class="chat-header-dot"></div>
+        <span>Roshini's AI · Online</span>
+      </div>
+      <div class="chat-messages" id="chat-messages">
+        <div class="msg bot">Hi! I'm Roshini's AI assistant. Ask me anything about her skills, projects, education, or what opportunities she's looking for. 👋</div>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" id="chat-input" placeholder="e.g. What are Roshini's top skills?" />
+        <button class="chat-send" id="chat-send-btn">Send →</button>
+      </div>
+    </div>
+    <p class="chat-caption">Powered by Claude AI · Responses reflect Roshini's actual portfolio</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-eyebrow">Let's connect</div>
+  <h2>Get in Touch</h2>
+  <div class="divider"></div>
+  <div class="contact-grid">
+    <div>
+      <p class="contact-intro">I'm open to internships, collaborations, and new opportunities in cyber security. Feel free to reach out — I'd love to hear from you!</p>
+      <div class="contact-links">
+        <a href="mailto:rajirosh12@gmail.com" class="contact-link">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div style="font-size:0.72rem;color:rgba(255,255,255,0.4);font-family:var(--mono);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.15rem;">Email</div>
+            rajirosh12@gmail.com
+          </div>
+        </a>
+        <a href="https://github.com/roshiniselvakumar04" target="_blank" class="contact-link">
+          <div class="contact-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48.99.11-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.005 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </div>
+          <div>
+            <div style="font-size:0.72rem;color:rgba(255,255,255,0.4);font-family:var(--mono);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.15rem;">GitHub</div>
+            github.com/roshiniselvakumar04
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/roshini-s-389a37386/" target="_blank" class="contact-link">
+          <div class="contact-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.35-1.85 3.59 0 4.25 2.36 4.25 5.43v6.31zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45C23.21 24 24 23.23 24 22.28V1.72C24 .77 23.21 0 22.22 0z"/></svg>
+          </div>
+          <div>
+            <div style="font-size:0.72rem;color:rgba(255,255,255,0.4);font-family:var(--mono);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.15rem;">LinkedIn</div>
+            linkedin.com/in/roshini-s-389a37386
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="contact-right">
+      <h3>Send a message</h3>
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Jane Smith" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="jane@example.com" />
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Hi Roshini, I'd love to connect about..."></textarea>
+      </div>
+      <button class="btn-send">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Roshini S · Chennai, India</span>
+  <span>B.E. Cyber Security · <a href="mailto:rajirosh12@gmail.com">rajirosh12@gmail.com</a></span>
+</footer>
+
+<script>
+// ── SCROLL PROGRESS BAR ──
+window.addEventListener('scroll', () => {
+  const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  document.getElementById('scroll-bar').style.width = pct + '%';
+});
+
+// ── DARK MODE TOGGLE ──
+const themeBtn = document.getElementById('themeBtn');
+themeBtn.addEventListener('click', () => {
+  document.body.classList.toggle('dark');
+  themeBtn.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+});
+
+// ── TYPING ANIMATION ──
+const phrases = ['Available for opportunities', 'Open to internships', 'Passionate about Cyber Security', 'Let\'s build something secure'];
+let pi = 0, ci = 0, deleting = false;
+const typedEl = document.getElementById('typed-text');
+function typeLoop() {
+  const full = phrases[pi];
+  if (!deleting) {
+    typedEl.textContent = full.slice(0, ++ci);
+    if (ci === full.length) { deleting = true; setTimeout(typeLoop, 1800); return; }
+  } else {
+    typedEl.textContent = full.slice(0, --ci);
+    if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; }
+  }
+  setTimeout(typeLoop, deleting ? 45 : 80);
+}
+typeLoop();
+
+// ── SKILL BARS (animate on scroll) ──
+const bars = document.querySelectorAll('.skill-bar-fill');
+const barObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.width = e.target.dataset.width + '%';
+      barObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+bars.forEach(b => barObserver.observe(b));
+
+// ── AI CHAT ──
+const PORTFOLIO_CONTEXT = `
+You are Roshini S's AI portfolio assistant. Here is everything about her:
+Name: Roshini S | Location: Chennai, India | Email: rajirosh12@gmail.com
+Education: B.E. Cyber Security, Prince Dr. K. Vasudevan College of Engineering and Technology, Chennai. CGPA: 8.7
+Skills: Python, Java, OOP, HTML, VS Code, Figma, GitHub. Skill areas: Web Development, Machine Learning, Cloud, AI tools
+Exploring: Network Security, Ethical Hacking, Cryptography
+Projects: (1) Student Record Management System — takes student information as input and displays results in an organised format, built with VS Code, GitHub, Figma; (2) File-Driven Data Processing Application — demonstrates modular programming and file handling techniques, built with VS Code, GitHub, Figma
+Interests: Network security, ethical hacking, cryptography, and emerging security technologies. Passionate about threat analysis, problem-solving, and building secure systems.
+Opportunities: Open to internships and collaborations in cyber security.
+LinkedIn: linkedin.com/in/roshini-s-389a37386 | GitHub: github.com/roshiniselvakumar04
+Answer questions about Roshini's portfolio concisely and warmly in 2-4 sentences max. Only speak about what's in this context. If asked something not covered, say Roshini hasn't shared that detail yet.
+`;
+
+const msgBox = document.getElementById('chat-messages');
+const chatInput = document.getElementById('chat-input');
+const sendBtn = document.getElementById('chat-send-btn');
+
+function addMsg(text, role) {
+  const d = document.createElement('div');
+  d.className = 'msg ' + role;
+  d.textContent = text;
+  msgBox.appendChild(d);
+  msgBox.scrollTop = msgBox.scrollHeight;
+  return d;
+}
+
+async function sendChat() {
+  const q = chatInput.value.trim();
+  if (!q) return;
+  chatInput.value = '';
+  addMsg(q, 'user');
+  const typing = addMsg('Thinking…', 'bot typing');
+  sendBtn.disabled = true;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 1000,
+        system: PORTFOLIO_CONTEXT,
+        messages: [{ role: 'user', content: q }]
+      })
+    });
+    const data = await res.json();
+    const reply = data.content?.map(c => c.text || '').join('') || 'Sorry, I couldn\'t fetch a reply right now.';
+    typing.textContent = reply;
+    typing.classList.remove('typing');
+  } catch {
+    typing.textContent = 'Oops — something went wrong. Try again!';
+    typing.classList.remove('typing');
+  }
+  sendBtn.disabled = false;
+}
+
+sendBtn.addEventListener('click', sendChat);
+chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendChat(); });
+</script>
+</body>
+</html>
